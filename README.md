@@ -61,6 +61,27 @@ open "./dist/LG BLE Lighting Control.app"
 
 시스템에서 허용을 요청하면 **시스템 설정 → 일반 → 로그인 항목**에서 앱을 허용해야 할 수 있습니다.
 
+## GitHub에 푸시 (유지보수자)
+
+[GitHub CLI](https://cli.github.com/) 로 로그인한 뒤, 저장소 루트에서:
+
+```bash
+chmod +x scripts/push-github.sh scripts/gitw
+./scripts/push-github.sh
+```
+
+- GitHub에 `leesop/LG_BLE_Lighting_Control_Macos` 가 없으면 **공개 저장소로 생성**한 다음 `main` 을 푸시합니다.
+- 일반적인 클론·작업은 로컬에서 `git init` 후 `origin` 만 설정하면 됩니다.
+
+로컬 Git 데이터가 **`~/lglight-mac.git`** (bare)에만 있고 프로젝트 폴더에 `.git` 이 없는 경우, 아래처럼 같은 트리에 대해 git 명령을 쓸 수 있습니다.
+
+```bash
+./scripts/gitw status
+./scripts/gitw push -u origin main
+```
+
+다른 경로의 bare를 쓰려면 `export LGLIGHT_GITDIR=/경로/repo.git` 를 설정합니다.
+
 ## 라이선스
 
 **MIT** — 자세한 내용은 [LICENSE](LICENSE) 파일을 참고하세요.

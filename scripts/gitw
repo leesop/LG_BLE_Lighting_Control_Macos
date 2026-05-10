@@ -1,0 +1,8 @@
+#!/bin/sh
+# Cursor/샌드박스 환경에서는 프로젝트 안에 일반 .git을 만들 수 없을 때가 있어,
+# 홈 디렉터리의 bare 저장소(기본: ~/lglight-mac.git)와 이 작업 트리를 묶어 git을 실행합니다.
+# 다른 위치의 bare를 쓰려면: export LGLIGHT_GITDIR=/path/to/repo.git
+set -eu
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+GITDIR="${LGLIGHT_GITDIR:-$HOME/lglight-mac.git}"
+exec git --git-dir="$GITDIR" --work-tree="$ROOT" "$@"
